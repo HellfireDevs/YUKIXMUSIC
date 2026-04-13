@@ -10,11 +10,10 @@ from config import LOGGER_ID as LOG_GROUP_ID
 from YUKIIMUSIC import app 
 
 photo = [
-    "https://telegra.ph/file/1949480f01355b4e87d26.jpg",
-    "https://telegra.ph/file/3ef2cc0ad2bc548bafb30.jpg",
-    "https://telegra.ph/file/a7d663cd2de689b811729.jpg",
-    "https://telegra.ph/file/6f19dc23847f5b005e922.jpg",
-    "https://telegra.ph/file/2973150dd62fd27a3a6ba.jpg",
+    "https://files.catbox.moe/eje8y8.jpeg",
+    "https://files.catbox.moe/ey2jzp.jpeg",
+    "https://files.catbox.moe/ah5y0f.jpeg",
+    "https://files.catbox.moe/we4yju.jpeg",
 ]
 
 @app.on_message(filters.new_chat_members, group=2)
@@ -54,6 +53,7 @@ async def join_watcher(_, message: Message):
                 LOG_GROUP_ID, 
                 photo=random.choice(photo), 
                 caption=msg, 
+                has_spoiler=True'
                 reply_markup=reply_markup,
                 parse_mode=ParseMode.HTML
             )
@@ -80,6 +80,7 @@ async def on_left_chat_member(_, message: Message):
             LOG_GROUP_ID, 
             photo=random.choice(photo), 
             caption=left_msg,
+            has_spoiler=True,
             parse_mode=ParseMode.HTML
         )
         
