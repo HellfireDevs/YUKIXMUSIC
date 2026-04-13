@@ -53,7 +53,7 @@ async def join_watcher(_, message: Message):
                 LOG_GROUP_ID, 
                 photo=random.choice(photo), 
                 caption=msg, 
-                has_spoiler=True'
+                has_spoiler=True,
                 reply_markup=reply_markup,
                 parse_mode=ParseMode.HTML
             )
