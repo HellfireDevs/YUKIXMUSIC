@@ -36,12 +36,12 @@ async def join_watcher(_, message: Message):
 
             # 🔥 Premium & Modern 'Added to Group' Message
             msg = (
-                f"<emoji id='6334471179801200139'>🎉</emoji> 𝐍ᴇᴡ 𝐆ʀᴏᴜᴘ 𝐀ᴅᴅɪᴛɪᴏɴ <emoji id='6334471179801200139'>🎉</emoji>\n\n"
-                f"<blockquote><emoji id='6334333036473091884'>📌</emoji> 𝐂ʜᴀᴛ 𝐍ᴀᴍᴇ: {chat.title}\n"
-                f"<emoji id='6334648089504122382'>🍂</emoji> 𝐂ʜᴀᴛ 𝐈ᴅ: `{chat.id}`\n"
-                f"<emoji id='6334672948774831861'>🔐</emoji> 𝐔sᴇʀɴᴀᴍᴇ: {username}\n"
-                f"<emoji id='6334696528145286813'>📈</emoji> 𝐌ᴇᴍʙᴇʀs: {count}</blockquote>\n\n"
-                f"<blockquote><emoji id='6334789677396002338'>👤</emoji> 𝐀ᴅᴅᴇᴅ 𝐁ʏ: {added_by}</blockquote>"
+                f"<emoji id='6293940475371986355'>🎉</emoji> 𝐍ᴇᴡ 𝐆ʀᴏᴜᴘ 𝐀ᴅᴅɪᴛɪᴏɴ <emoji id='6293940475371986355'>🎉</emoji>\n\n"
+                f"<blockquote><emoji id='6294047505957003963'>📌</emoji> 𝐂ʜᴀᴛ 𝐍ᴀᴍᴇ: {chat.title}\n"
+                f"<emoji id='6294118750874508525'>🍂</emoji> 𝐂ʜᴀᴛ 𝐈ᴅ: `{chat.id}`\n"
+                f"<emoji id='6296339201721899681'>🔐</emoji> 𝐔sᴇʀɴᴀᴍᴇ: {username}\n"
+                f"<emoji id='6293965450606812914'>📈</emoji> 𝐌ᴇᴍʙᴇʀs: {count}</blockquote>\n\n"
+                f"<blockquote><emoji id='6294023338176028117'>👤</emoji> 𝐀ᴅᴅᴇᴅ 𝐁ʏ: {added_by}</blockquote>"
             )
             
             # Adding Button if Link is available
@@ -69,11 +69,11 @@ async def on_left_chat_member(_, message: Message):
         
         # 🔥 Premium & Modern 'Left Group' Message
         left_msg = (
-            f"<emoji id='6334598469746952256'>💔</emoji> 𝐁ᴏᴛ 𝐑ᴇᴍᴏᴠᴇᴅ 𝐅ʀᴏᴍ 𝐆ʀᴏᴜᴘ <emoji id='6334598469746952256'>💔</emoji>\n\n"
-            f"<blockquote><emoji id='6334333036473091884'>📌</emoji> 𝐂ʜᴀᴛ 𝐍ᴀᴍᴇ:{title}\n"
-            f"<emoji id='6334648089504122382'>🍂</emoji> 𝐂ʜᴀᴛ 𝐈ᴅ: `{chat_id}`\n"
-            f"<emoji id='6334672948774831861'>🔐</emoji> 𝐔sᴇʀɴᴀᴍᴇ: {username}</blockquote>\n\n"
-            f"<blockquote><emoji id='6334381440754517833'>👤</emoji> 𝐑ᴇᴍᴏᴠᴇᴅ 𝐁ʏ: {remove_by}</blockquote>"
+            f"<emoji id='6294023338176028117'>💔</emoji> 𝐁ᴏᴛ 𝐑ᴇᴍᴏᴠᴇᴅ 𝐅ʀᴏᴍ 𝐆ʀᴏᴜᴘ <emoji id='6294023338176028117'>💔</emoji>\n\n"
+            f"<blockquote><emoji id='6294118750874508525'>📌</emoji> 𝐂ʜᴀᴛ 𝐍ᴀᴍᴇ:{title}\n"
+            f"<emoji id='6294047505957003963'>🍂</emoji> 𝐂ʜᴀᴛ 𝐈ᴅ: `{chat_id}`\n"
+            f"<emoji id='6296339201721899681'>🔐</emoji> 𝐔sᴇʀɴᴀᴍᴇ: {username}</blockquote>\n\n"
+            f"<blockquote><emoji id='6294118750874508525'>👤</emoji> 𝐑ᴇᴍᴏᴠᴇᴅ 𝐁ʏ: {remove_by}</blockquote>"
         )
         
         await app.send_photo(
