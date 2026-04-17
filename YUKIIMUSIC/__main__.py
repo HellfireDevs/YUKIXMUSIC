@@ -1,6 +1,43 @@
+import os
 import asyncio
 import importlib
+import requests
+from dotenv import load_dotenv
 
+# ==========================================
+# ☁️ CLOUD ENV INJECTOR (NEX CLOUD ENGINE)
+# ==========================================
+# Sabse pehle local .env load karte hain
+load_dotenv()
+
+APP_NAME = os.getenv("APP_NAME")
+BASE_URL = os.getenv("BASE_URL", "https://envapi-nie.vercel.app")
+
+# Agar .env me APP_NAME hai, toh cloud se data mangwao
+if APP_NAME:
+    print(f"🍃 [NEX CLOUD] APP_NAME '{APP_NAME}' found! Fetching secure .env from Cloud...")
+    try:
+        response = requests.get(f"{BASE_URL}/api/env/{APP_NAME}", timeout=10)
+        
+        if response.status_code == 200:
+            env_data = response.json().get("data", {}).get("env_data", {})
+            
+            # Cloud se aayi hui keys ko memory me inject karo
+            for key, value in env_data.items():
+                os.environ[key] = str(value)
+                
+            print(f" [NEX CLOUD] Successfully injected {len(env_data)} variables into memory!")
+        else:
+            print(f"🐛 [NEX CLOUD] Failed to fetch ENV! Status: {response.status_code}. Is APP_NAME correct?")
+    except Exception as e:
+        print(f"👀 [NEX CLOUD] Network Error: Could not connect to Vercel API! Error: {str(e)}")
+else:
+    print("⚡ [LOCAL MODE] No APP_NAME found in .env. Running entirely on local variables...")
+
+# ==========================================
+# 🤖 TERI ORIGINAL BOT IMPORTS & LOGIC
+# ==========================================
+# Cloud keys inject hone ke baad hi baaki imports chalne chahiye!
 from pyrogram import idle
 from pytgcalls.exceptions import NoActiveGroupCall
 
@@ -60,3 +97,4 @@ async def init():
 
 if __name__ == "__main__":
     asyncio.get_event_loop().run_until_complete(init())
+    
