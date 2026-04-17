@@ -1,6 +1,6 @@
 #cop
 
-
+import os
 import re
 import requests
 from os import getenv
